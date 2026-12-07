@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Briefcase, MapPin, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 import Reveal from "../../../../animations/Reveal";
@@ -17,20 +17,39 @@ const jobOpenings = [
     type: "Full-time",
     tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "AWS"],
   },
- {
-  title: "Cloud Sales Specialist",
-  department: "Sales",
-  location: "Vijayawada / Hyderabad",
-  experience: "2–5 years",
-  type: "Full-time",
-  tags: [
-    "FinOps",
-    "Cloud Sales",
-    "Cost Optimization",
-    "B2B Sales",
-    "AWS/Azure/GCP"
-  ],
-},
+  {
+    title: "Flutter Developer",
+    department: "Engineering",
+    location: "Vijayawada / Hyderabad",
+    experience: "2+ years",
+    type: "Full-time",
+    tags: [
+      "Flutter",
+      "Dart",
+      "REST APIs",
+      "Provider",
+      "Bloc",
+      "Riverpod",
+      "GetX",
+      "Git",
+      "Clean Architecture",
+      "Android & iOS",
+    ],
+  },
+  {
+    title: "Cloud Sales Specialist",
+    department: "Sales",
+    location: "Vijayawada / Hyderabad",
+    experience: "2–5 years",
+    type: "Full-time",
+    tags: [
+      "FinOps",
+      "Cloud Sales",
+      "Cost Optimization",
+      "B2B Sales",
+      "AWS/Azure/GCP",
+    ],
+  },
   {
     title: "UI/UX Designer",
     department: "Design",
@@ -53,14 +72,19 @@ const jobOpenings = [
     location: "Vijayawada / Hyderabad",
     experience: "1–2 years",
     type: "Full-time",
-    tags: ["B2B Sales", "CRM", "IT Services", "Enterprise Accounts","Cloud Sales"],
+    tags: [
+      "B2B Sales",
+      "CRM",
+      "IT Services",
+      "Enterprise Accounts",
+      "Cloud Sales",
+    ],
   },
 ];
 
 const CareersPositions = () => {
- const navigate = useNavigate(); // 2. Initialize navigate
+  const navigate = useNavigate();
 
-  // 3. Update handleApply to pass state
   const handleApply = (job) => {
     navigate("/applying", { state: { job } });
   };
@@ -74,7 +98,9 @@ const CareersPositions = () => {
             <div className="row mb-4">
               <div className="col-12">
                 <span className="career-subtitle">OPEN POSITIONS</span>
+
                 <h2 className="career-title mt-2">Current openings.</h2>
+
                 <p className="career-header-desc mt-2">
                   Don't see a perfect fit? Email us at{" "}
                   <a
@@ -84,19 +110,22 @@ const CareersPositions = () => {
                     className="career-email-link"
                   >
                     careers@digispheretech.in
-                  </a>
-                   -we hire for talent, not just vacancies.
+                  </a>{" "}
+                  - we hire for talent, not just vacancies.
                 </p>
               </div>
             </div>
           </Reveal>
 
-          {/* Job Cards with Staggered Slide & Hover Lift Effect */}
+          {/* Job Cards */}
           <div className="row g-3">
             {jobOpenings.map((job, index) => (
               <div key={index} className="col-12">
                 <motion.div
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                  initial={{
+                    opacity: 0,
+                    x: index % 2 === 0 ? -20 : 20,
+                  }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{
@@ -115,20 +144,23 @@ const CareersPositions = () => {
                     <div className="col-lg-9 col-md-8">
                       <h3 className="career-job-title mb-2">{job.title}</h3>
 
-                      {/* Metadata line */}
+                      {/* Metadata */}
                       <div className="career-job-meta d-flex flex-wrap gap-3 mb-3">
                         <span className="career-meta-item">
                           <Briefcase size={15} className="career-meta-icon" />
                           {job.department}
                         </span>
+
                         <span className="career-meta-item">
                           <MapPin size={15} className="career-meta-icon" />
                           {job.location}
                         </span>
+
                         <span className="career-meta-item">
                           <Clock size={15} className="career-meta-icon" />
                           {job.experience}
                         </span>
+
                         <span className="career-job-type-badge">
                           {job.type}
                         </span>
@@ -144,7 +176,7 @@ const CareersPositions = () => {
                       </div>
                     </div>
 
-                    {/* Right Action Button */}
+                    {/* Apply Button */}
                     <div className="col-lg-3 col-md-4 text-md-end text-start">
                       <motion.button
                         whileHover={{ scale: 1.05 }}
@@ -163,10 +195,10 @@ const CareersPositions = () => {
         </div>
       </section>
 
-      {/* Bottom Call to Action Section */}
+      {/* Bottom Call to Action */}
       <BookingSection
         title="Don't see your role listed?"
-        description="We're always looking for exceptional people. Send your portfolio and a note about how you'd contribute  we read every email."
+        description="We're always looking for exceptional people. Send your portfolio and a note about how you'd contribute - we read every email."
         buttonText="Send Open Application"
         buttonLink="/contact"
       />
