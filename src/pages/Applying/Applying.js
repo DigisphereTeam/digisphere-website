@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import "./Applying.css";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -154,47 +153,30 @@ const Applying = () => {
       ];
     }
 
-    // Senior Full Stack Developer
-    if (title.includes("full stack")) {
-      return [
-        "Architect and maintain scalable frontend and backend Web applications",
-        "Design and optimize relational and non-relational database schemas",
-        "Develop secure RESTful APIs and integrate third-party microservices",
-        "Collaborate with cross-functional teams to define technical requirements",
-        "Ensure high performance, mobile responsiveness, and code security",
-      ];
-    }
-
-    // Cloud Sales Specialist
-    if (title.includes("finops") || title.includes("cloud cost")) {
-      return [
-        "Identify, drive, and close cloud cost optimization sales opportunities",
-        "Conduct cloud spend assessments and demo FinOps platforms to enterprise clients",
-        "Develop relationship management strategies with IT leadership and CFOs",
-        "Partner with cloud architects to build ROI proposals for cloud governance",
-        "Achieve quarterly revenue targets through strategic pipeline management",
-      ];
-    }
-
-    // UI/UX Designer
+    // UI/UX Designer Intern
     if (title.includes("ui/ux") || title.includes("designer")) {
       return [
-        "Create user-centered designs by understanding business requirements and user feedback",
-        "Build interactive wireframes, storyboards, user flows, and high-fidelity prototypes",
-        "Establish and maintain scalable design systems and brand UI guidelines",
-        "Conduct usability testing, user research, and analyze engagement metrics",
-        "Collaborate closely with frontend developers to ensure accurate UI execution",
+        "Design modern and user-friendly web and mobile interfaces",
+        "Create wireframes, mockups, and interactive prototypes",
+        "Convert business requirements into creative design solutions",
+        "Develop responsive UI layouts for different devices",
+        "Maintain design consistency across projects",
+        "Collaborate with frontend developers and project teams",
+        "Improve user experience through thoughtful design",
       ];
     }
 
-    // Digital Marketing Manager
+    // Digital Marketing Intern
     if (title.includes("digital marketing")) {
       return [
-        "Plan, execute, and optimize multi-channel marketing strategies (SEO, PPC, Social, Email)",
-        "Manage social media platforms, content schedules, and brand awareness campaigns",
-        "Monitor campaign performance, ROI, and website traffic using analytics tools",
-        "Create high-converting ad copy and collaborate on visual marketing assets",
-        "Identify targeted market segments to continuously increase lead conversion",
+        "Assist in planning and executing digital marketing campaigns",
+        "Manage social media platforms and online presence",
+        "Work on SEO, SEM, and keyword research",
+        "Create engaging content for social media and websites",
+        "Support lead generation activities through digital marketing",
+        "Monitor campaign performance and prepare reports",
+        "Research competitors and identify market trends",
+        "Help improve brand awareness and online engagement",
       ];
     }
 
@@ -209,28 +191,34 @@ const Applying = () => {
       ];
     }
 
-    // Frontend Developer
+    // Frontend Intern
     if (title.includes("frontend") || title.includes("react")) {
       return [
-        "Develop responsive, high-performance UI components using React.js",
-        "Collaborate with UI/UX designers to translate wireframes into interactive code",
-        "Optimize applications for maximum speed, performance, and scalability",
-        "Integrate frontend components with RESTful APIs and backend services",
-        "Ensure cross-browser compatibility and mobile responsiveness",
+        "Develop responsive and interactive web interfaces",
+        "Build user-friendly web pages using HTML, CSS, and JavaScript",
+        "Convert UI/UX designs into functional web pages",
+        "Integrate REST APIs with frontend applications",
+        "Debug and improve website performance",
+        "Collaborate with backend developers and UI/UX designers",
+        "Write clean, reusable, and maintainable code",
       ];
     }
 
-    // Backend Developer
+    // Backend Intern
     if (
       title.includes("backend") ||
       title.includes("node") ||
       title.includes("java")
     ) {
       return [
-        "Design and maintain scalable server-side architecture and APIs",
-        "Manage and optimize database performance, schemas, and queries",
-        "Ensure robust security practices and data protection mechanisms",
-        "Integrate third-party services and microservices architecture",
+        "Develop and maintain server-side application logic",
+        "Build and integrate RESTful APIs",
+        "Work with databases and data management",
+        "Implement backend functionalities",
+        "Debug issues and improve application performance",
+        "Collaborate with frontend developers",
+        "Write clean, reusable, and maintainable code",
+        "Understand application architecture and backend workflows",
       ];
     }
 
@@ -248,11 +236,9 @@ const Applying = () => {
     <div className="applying-wrapper py-5 position-relative">
       <div className="container" style={{ maxWidth: "1100px" }}>
         <div className="row g-4 align-items-start">
-
           {/* LEFT SIDE: JOB OVERVIEW */}
           <div className="col-lg-5 col-md-12">
             <div className="applying-job-info pe-lg-3">
-
               <span className="applying-category text-uppercase fw-bold">
                 CAREERS /{" "}
                 {selectedJob?.department ||
@@ -266,7 +252,6 @@ const Applying = () => {
 
               {/* DETAILS CARD */}
               <div className="applying-details-card p-4 mb-4">
-
                 {/* Department */}
                 <div className="d-flex align-items-center mb-3">
                   <div className="applying-icon-wrapper me-3">
@@ -274,9 +259,7 @@ const Applying = () => {
                   </div>
 
                   <div>
-                    <div className="applying-meta-label">
-                      DEPARTMENT
-                    </div>
+                    <div className="applying-meta-label">DEPARTMENT</div>
 
                     <div className="applying-meta-value">
                       {selectedJob?.department || "N/A"}
@@ -291,9 +274,7 @@ const Applying = () => {
                   </div>
 
                   <div>
-                    <div className="applying-meta-label">
-                      LOCATION
-                    </div>
+                    <div className="applying-meta-label">LOCATION</div>
 
                     <div className="applying-meta-value">
                       {selectedJob?.location || "N/A"}
@@ -308,9 +289,7 @@ const Applying = () => {
                   </div>
 
                   <div>
-                    <div className="applying-meta-label">
-                      REQUIREMENT
-                    </div>
+                    <div className="applying-meta-label">REQUIREMENT</div>
 
                     <div className="applying-meta-value">
                       {selectedJob?.experience || "N/A"}
@@ -336,15 +315,12 @@ const Applying = () => {
                     </div>
                   </div>
                 )}
-
               </div>
 
               {/* SKILLS TAGS */}
               {selectedJob?.tags && selectedJob.tags.length > 0 && (
                 <div className="mb-4">
-                  <h6 className="fw-bold mb-2">
-                    Required Skills
-                  </h6>
+                  <h6 className="fw-bold mb-2">Required Skills</h6>
 
                   <div className="d-flex flex-wrap gap-2">
                     {selectedJob.tags.map((tag, idx) => (
@@ -381,33 +357,24 @@ const Applying = () => {
                   ))}
                 </ul>
               </div>
-
             </div>
           </div>
 
           {/* RIGHT SIDE: APPLICATION FORM */}
           <div className="col-lg-7 col-md-12">
             <div className="card applying-form-card p-4 p-md-5">
-
-              <h3 className="applying-form-title mb-1">
-                Personal Information
-              </h3>
+              <h3 className="applying-form-title mb-1">Personal Information</h3>
 
               <p className="applying-form-subtitle mb-4">
                 Please provide your basic contact details so we can reach you
                 regarding your application for{" "}
-                <strong>
-                  {selectedJob?.title || "this position"}
-                </strong>.
+                <strong>{selectedJob?.title || "this position"}</strong>.
               </p>
 
               <form onSubmit={handleSubmit}>
-
                 {/* Role */}
                 <div className="mb-3">
-                  <label className="form-label applying-label">
-                    Role
-                  </label>
+                  <label className="form-label applying-label">Role</label>
 
                   <div className="input-group">
                     <span className="input-group-text applying-input-icon">
@@ -543,29 +510,17 @@ const Applying = () => {
                           Select Total Experience
                         </option>
 
-                        <option value="Fresher / 0 Years">
-                          Fresher
-                        </option>
+                        <option value="Fresher / 0 Years">Fresher</option>
 
-                        <option value="0 - 1 Years">
-                          0 - 1 Years
-                        </option>
+                        <option value="0 - 1 Years">0 - 1 Years</option>
 
-                        <option value="1 - 2 Years">
-                          1 - 2 Years
-                        </option>
+                        <option value="1 - 2 Years">1 - 2 Years</option>
 
-                        <option value="3 - 5 Years">
-                          3 - 5 Years
-                        </option>
+                        <option value="3 - 5 Years">3 - 5 Years</option>
 
-                        <option value="5 - 8 Years">
-                          5 - 8 Years
-                        </option>
+                        <option value="5 - 8 Years">5 - 8 Years</option>
 
-                        <option value="8+ Years">
-                          8+ Years
-                        </option>
+                        <option value="8+ Years">8+ Years</option>
                       </select>
                     </div>
                   </div>
@@ -645,11 +600,9 @@ const Applying = () => {
                     Submit
                   </button>
                 </div>
-
               </form>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -664,29 +617,21 @@ const Applying = () => {
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content modal-animated-content text-center p-4 border-0 shadow-lg rounded-4">
               <div className="modal-body">
-                <FaCheckCircle
-                  className="text-success mb-3"
-                  size={60}
-                />
+                <FaCheckCircle className="text-success mb-3" size={60} />
 
-                <h3 className="fw-bold mb-2">
-                  Applied Successfully!
-                </h3>
+                <h3 className="fw-bold mb-2">Applied Successfully!</h3>
 
                 <p className="text-muted mb-0">
                   Thank you, <strong>{formData.fullName}</strong>. Your
                   application for{" "}
-                  <strong>
-                    {selectedJob?.title || "this role"}
-                  </strong>{" "}
-                  has been received. Redirecting...
+                  <strong>{selectedJob?.title || "this role"}</strong> has been
+                  received. Redirecting...
                 </p>
               </div>
             </div>
           </div>
         </div>
       )}
-
     </div>
   );
 };

@@ -2,7 +2,203 @@
   width: 100%;
   overflow-x: hidden;
 }
+/* Hero Section */
+.digisphere-hero-section {
+  padding: 36px 0 28px;
+  background-color: #ffffff;
+}
 
+.digisphere-hero-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  color: #0284c7;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.digisphere-hero-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #0f172a;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+
+.digisphere-hero-highlight {
+  color: #0284c7;
+}
+
+.digisphere-hero-description {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #475569;
+  max-width: 460px;
+  margin-bottom: 20px;
+}
+
+.digisphere-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.digisphere-hero-buttons button {
+  padding: 8px 16px;
+  font-size: 0.82rem;
+}
+
+.digisphere-hero-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.digisphere-hero-metric-item h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 1px;
+}
+
+.digisphere-hero-metric-item p {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.digisphere-hero-divider {
+  width: 1px;
+  height: 26px;
+  background-color: #e2e8f0;
+}
+
+.digisphere-hero-metric-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Right Bento Cards */
+.digisphere-hero-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.digisphere-hero-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.digisphere-hero-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.digisphere-hero-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+}
+
+.digisphere-hero-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.digisphere-hero-card-icon img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.digisphere-hero-card-title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.digisphere-hero-card-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.digisphere-hero-card-label {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+/* Bottom 3 Mini Cards */
+.digisphere-hero-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.digisphere-hero-mini-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.digisphere-hero-mini-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+}
+
+
+
+.digisphere-hero-mini-icon img {
+  object-fit: contain;
+}
+
+.digisphere-hero-mini-title {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-bottom: 1px;
+}
+
+.digisphere-hero-mini-value {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.digisphere-hero-stat-card,
+.digisphere-hero-mini-card {
+  will-change: transform, opacity;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+@media (max-width: 576px) {
+  .digisphere-hero-top-grid,
+  .digisphere-hero-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .digisphere-hero-divider {
+    display: none;
+  }
+}
 /* GLOBAL CONTAINER CONTROL */
 
 .Digisphere-badge {
