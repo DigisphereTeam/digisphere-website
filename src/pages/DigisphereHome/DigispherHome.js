@@ -508,14 +508,177 @@ const DigispherHome = () => {
 
   return (
     <div className="digisphere-page-container">
-      <section className="section mt-3">
+      {/* Hero Section */}
+      <section className="digisphere-hero-section">
+        <Container>
+          <div className="row align-items-center g-5">
+            {/* Left Content */}
+            <div className="col-lg-6">
+              <Reveal variant={fadeRight} delay={0.1}>
+                <div className="digisphere-hero-badge">
+                  Technology that works for your business
+                </div>
+
+                <h1 className="digisphere-hero-title">
+                  Technology that{" "}
+                  <span className="digisphere-hero-highlight">
+                    grows your business.
+                  </span>
+                </h1>
+
+                <p className="digisphere-hero-description">
+                  We design and build the websites, applications, and marketing
+                  systems that bring in customers and keep them. Then we make
+                  sure the infrastructure behind them is fast, secure, and ready
+                  to scale.
+                </p>
+                <div className="hero-buttons">
+                  <Link to="/contact">
+                    <Button variant="primary" icon={<FaArrowRight />}>
+                      <span>Start Free Digital Audit </span>
+                    </Button>
+                  </Link>
+
+                  <Link to="/contact">
+                    <Button variant="secondary" icon={<FaArrowRight />}>
+                      <span> See Our Work</span>
+                    </Button>
+                  </Link>
+                </div>
+
+                <div className="digisphere-hero-metrics">
+                  <div className="digisphere-hero-metric-item">
+                    <h3>
+                      <AnimatedCounter end={336} suffix="+" />
+                    </h3>
+                    <p>Projects Delivered</p>
+                  </div>
+
+                  <div className="digisphere-hero-divider" />
+
+                  <div className="digisphere-hero-metric-item">
+                    <h3>
+                      <AnimatedCounter end={316} suffix="+" />
+                    </h3>
+                    <p>Clients</p>
+                  </div>
+
+                  <div className="digisphere-hero-divider" />
+
+                  <div className="digisphere-hero-metric-text">
+                    Growing Nationwide
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Right Bento Cards — Coming from different sides */}
+            <div className="col-lg-6">
+              <div className="digisphere-hero-cards-wrapper">
+                {/* Top 2x2 Grid */}
+                <div className="digisphere-hero-top-grid">
+                  {topCards.map((card, index) => {
+                    const entryOffsets = [
+                      { x: -45, y: 0 }, // Website Analytics -> from Left
+                      { x: 0, y: -45 }, // Lead Generation -> from Top
+                      { x: 0, y: 45 },  // Marketing ROI -> from Bottom
+                      { x: 45, y: 0 },  // Cloud Infrastructure -> from Right
+                    ];
+
+                    return (
+                      <motion.div
+                        key={index}
+                        className="digisphere-hero-stat-card"
+                        initial={{
+                          opacity: 0,
+                          x: entryOffsets[index].x,
+                          y: entryOffsets[index].y,
+                        }}
+                        whileInView={{ opacity: 1, x: 0, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 90,
+                          damping: 16,
+                          delay: 0.15 + index * 0.12,
+                        }}
+                      >
+                        <div className="digisphere-hero-card-header">
+                          <span className="digisphere-hero-card-icon">
+                            {card.icon}
+                          </span>
+                          <span className="digisphere-hero-card-title">
+                            {card.title}
+                          </span>
+                        </div>
+                        <div className="digisphere-hero-card-value">
+                          <AnimatedCounter
+                            end={card.end}
+                            prefix={card.prefix}
+                            suffix={card.suffix}
+                          />
+                        </div>
+                        <div className="digisphere-hero-card-label">
+                          {card.label}
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Bottom 3-Column Row */}
+                <div className="digisphere-hero-bottom-grid">
+                  {bottomCards.map((card, index) => {
+                    const miniOffsets = [
+                      { x: -35, y: 20 }, // Security -> Bottom-Left
+                      { x: 0, y: 35 },   // Performance -> Bottom
+                      { x: 35, y: 20 },  // DevOps -> Bottom-Right
+                    ];
+
+                    return (
+                      <motion.div
+                        key={index}
+                        className="digisphere-hero-mini-card"
+                        initial={{
+                          opacity: 0,
+                          x: miniOffsets[index].x,
+                          y: miniOffsets[index].y,
+                        }}
+                        whileInView={{ opacity: 1, x: 0, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 90,
+                          damping: 16,
+                          delay: 0.55 + index * 0.1,
+                        }}
+                      >
+                        <div className="digisphere-hero-mini-icon">
+                          {card.icon}
+                        </div>
+                        <div className="digisphere-hero-mini-title">
+                          {card.title}
+                        </div>
+                        <div className="digisphere-hero-mini-value">
+                          {card.value}
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+      {/* <section className="section mt-3">
         <div className="container">
           <div className="row">
             <div className="home-wrapper">
-              {/* TOP CARDS SECTION */}
+         
               <div className="home-top-section text-center">
                 <div className="container ">
-                  {/* Header - Fade Up */}
+          
                   <motion.div
                     variants={fadeUp}
                     initial="hidden"
@@ -534,7 +697,7 @@ const DigispherHome = () => {
                       performance.
                     </p>
                   </motion.div>
-                  {/* Feature Cards Grid */}
+
                   <div className="card-section-wrapper">
                     <div className="container py-2">
                       <div className="row g-5 align-items-center justify-content-center">
@@ -565,7 +728,7 @@ const DigispherHome = () => {
                           </div>
                         </motion.div>
 
-                        {/* Middle Card - Animates slowly from Bottom (fadeUp) */}
+                   
                         <motion.div
                           className="col-lg-4 col-md-6"
                           variants={fadeUp}
@@ -636,7 +799,6 @@ const DigispherHome = () => {
                           </div>
                         </motion.div>
 
-                        {/* Right Card - Animates slowly from Right (fadeLeft) */}
                         <motion.div
                           className="col-lg-4 col-md-6"
                           variants={fadeLeft}
@@ -670,11 +832,9 @@ const DigispherHome = () => {
                 </div>
               </div>
 
-              {/* TIMELINE SECTION */}
               <div className="home-timeline-section py-5">
                 <div className="container">
                   <div className="row align-items-center position-relative">
-                    {/* Left Column - Fade Right */}
                     <motion.div
                       className="col-lg-5 mb-5 mb-lg-0 home-sticky-top"
                       variants={fadeRight}
@@ -713,11 +873,11 @@ const DigispherHome = () => {
                       </p>
                     </motion.div>
 
-                    {/* Right Vertical Timeline Column */}
+            
                     <div className="col-lg-7 position-relative">
                       <div className="home-timeline-line"></div>
 
-                      {/* Step 01 - Fade Up */}
+            
                       <motion.div
                         className="home-timeline-step position-relative mb-4"
                         variants={fadeUp}
@@ -754,7 +914,7 @@ const DigispherHome = () => {
                         </div>
                       </motion.div>
 
-                      {/* Step 02 - Fade Up */}
+                
                       <motion.div
                         className="home-timeline-step position-relative mb-4"
                         variants={fadeUp}
@@ -791,7 +951,7 @@ const DigispherHome = () => {
                         </div>
                       </motion.div>
 
-                      {/* Step 03 - Fade Up */}
+                 
                       <motion.div
                         className="home-timeline-step position-relative"
                         variants={fadeUp}
@@ -833,14 +993,13 @@ const DigispherHome = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
       <section className="digisphere-brands-logos reveal">
         <Container>
           <p className="digi-partners-label">Companies That Trusted Us</p>
 
           <div className="digisphere-brands-logos-slider">
             <div className="digisphere-brands-logos-track">
-              {/* ORIGINAL LOGOS */}
               {logos.map((logo, index) => (
                 <div
                   className="digisphere-brands-logos-item"
@@ -850,7 +1009,6 @@ const DigispherHome = () => {
                 </div>
               ))}
 
-              {/* DUPLICATE LOGOS FOR SMOOTH LOOP */}
               {logos.map((logo, index) => (
                 <div
                   className="digisphere-brands-logos-item"

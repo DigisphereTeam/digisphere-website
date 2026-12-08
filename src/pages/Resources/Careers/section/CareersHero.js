@@ -1,37 +1,17 @@
-
 import React from "react";
 import "./CareersHero.css";
 import Reveal from "../../../../animations/Reveal";
 import { fadeLeft, fadeUp } from "../../../../animations/variants";
-import {
-  Smartphone,
-  BriefcaseBusiness,
-  Users,
-} from "lucide-react";
+import { Smartphone, Server } from "lucide-react";
 
 import Engineering from "../../../../assets/Careers/Engineering.svg";
 import DevOpsLead from "../../../../assets/Careers/DevOpsLead.svg";
 import Marketing from "../../../../assets/Careers/Marketing (2).svg";
-import Finopsicon from "../../../../assets/Finopsicon.svg";
 import { FaUsers } from "react-icons/fa";
 
 const positions = [
   {
     id: 1,
-    avatarText: "FS",
-    avatarColor: "#057DCD",
-    title: "Full Stack Dev",
-    category: "Engineering",
-    icon: (
-      <img
-        src={Engineering}
-        alt="Engineering"
-        className="careers-badge-icon"
-      />
-    ),
-  },
-  {
-    id: 2,
     avatarText: "FD",
     avatarColor: "#057DCD",
     title: "Flutter Developer",
@@ -39,35 +19,21 @@ const positions = [
     icon: <Smartphone className="careers-badge-icon" size={18} />,
   },
   {
-    id: 3,
-    avatarText: "CS",
-    avatarColor: "#057DCD",
-    title: "Cloud Sales",
-    category: "Sales",
-    icon: (
-      <img
-        src={Finopsicon}
-        alt="FinOps Sales"
-        className="careers-badge-icon"
-      />
-    ),
-  },
-  {
-    id: 4,
+    id: 2,
     avatarText: "UX",
     avatarColor: "#057DCD",
-    title: "UX Designer",
+    title: "UI/UX Designer Intern",
     category: "Design",
     icon: (
       <img
         src={DevOpsLead}
-        alt="UX Designer"
+        alt="UI/UX Designer Intern"
         className="careers-badge-icon"
       />
     ),
   },
   {
-    id: 5,
+    id: 3,
     avatarText: "BD",
     avatarColor: "#057DCD",
     title: "Business Development Executive",
@@ -75,18 +41,40 @@ const positions = [
     icon: <FaUsers className="careers-badge-icon" />,
   },
   {
-    id: 6,
+    id: 4,
     avatarText: "DM",
     avatarColor: "#057DCD",
-    title: "Digital Marketing",
+    title: "Digital Marketing Intern",
     category: "Marketing",
     icon: (
       <img
         src={Marketing}
-        alt="Digital Marketing"
+        alt="Digital Marketing Intern"
         className="careers-badge-icon"
       />
     ),
+  },
+  {
+    id: 5,
+    avatarText: "FE",
+    avatarColor: "#057DCD",
+    title: "Frontend Intern",
+    category: "Engineering",
+    icon: (
+      <img
+        src={Engineering}
+        alt="Frontend Intern"
+        className="careers-badge-icon"
+      />
+    ),
+  },
+  {
+    id: 6,
+    avatarText: "BE",
+    avatarColor: "#057DCD",
+    title: "Backend Intern",
+    category: "Engineering",
+    icon: <Server className="careers-badge-icon" size={18} />,
   },
 ];
 
@@ -100,9 +88,7 @@ const CareersHero = () => {
             <div className="col-lg-6">
               <Reveal variant={fadeLeft} delay={0.1}>
                 <div className="industries-main-section">
-                  <p className="Digisphere-badge">
-                    Careers
-                  </p>
+                  <p className="Digisphere-badge">Careers</p>
 
                   <h1 className="industries-hero-title">
                     Build the things
@@ -122,36 +108,22 @@ const CareersHero = () => {
                   {/* Bottom Stats */}
                   <div className="industries-hero-stats-row">
                     <div className="industries-stat-item">
-                      <h6 className="industries-stat-value">
-                        2018
-                      </h6>
-                      <h6 className="industries-stat-label">
-                        Founded
-                      </h6>
+                      <h6 className="industries-stat-value">2018</h6>
+                      <h6 className="industries-stat-label">Founded</h6>
                     </div>
 
                     <div className="industries-stat-item">
-                      <h6 className="industries-stat-value">
-                        65+
-                      </h6>
-                      <h6 className="industries-stat-label">
-                        Team size
-                      </h6>
+                      <h6 className="industries-stat-value">65+</h6>
+                      <h6 className="industries-stat-label">Team size</h6>
                     </div>
 
                     <div className="industries-stat-item">
-                      <span className="industries-stat-value">
-                        2
-                      </span>
-                      <span className="industries-stat-label">
-                        Offices
-                      </span>
+                      <span className="industries-stat-value">2</span>
+                      <span className="industries-stat-label">Offices</span>
                     </div>
 
                     <div className="industries-stat-item">
-                      <span className="industries-stat-value">
-                        87%
-                      </span>
+                      <span className="industries-stat-value">87%</span>
                       <span className="industries-stat-label">
                         Client retention
                       </span>
@@ -176,10 +148,7 @@ const CareersHero = () => {
                 {/* 3x2 Grid Cards */}
                 <div className="row g-3">
                   {positions.map((item, index) => (
-                    <div
-                      key={item.id}
-                      className="col-4 d-flex"
-                    >
+                    <div key={item.id} className="col-4 d-flex">
                       <Reveal
                         variant={fadeUp}
                         delay={0.2 + index * 0.1}

@@ -19,17 +19,18 @@ const TeamSection = () => {
     description: "UX strategist creating user-centered digital experiences.",
   },
   {
+    initials: "N",
+    name: "Nayana",
+    role: "Marketing & Partnership Lead",
+    description: "Strategic marketer driving brand growth, client acquisition, and impactful business partnerships.",
+  },
+  {
     initials: "SP",
     name: "Shiva Prasanna Kumar",
     role: "UI/UX Designer",
     description: "Creative designer crafting intuitive and visually engaging user interfaces.",
   },
-   {
-    initials: "JB",
-    name: "Jabeer",
-    role: "Senior IT Sales Manager",
-    description: "Driving IT sales through client relationships and technology solutions.",
-  },
+ 
 
   {
     initials: "RV",
@@ -62,24 +63,19 @@ const TeamSection = () => {
     description: "Focuses on component development, state management, and smooth application performance.",
   },
   {
-    initials: "AA",
-    name: "Ashok",
+    initials: "AT",
+    name: "AshokTeja",
     role: "Frontend Developer",
     description: "Develops responsive web interfaces with a focus on code optimization and seamless user experience.",
   },
-  {
-    initials: "PR",
-    name: "Pardeep",
-    role: "Intern",
-    description: "Eager learner contributing to frontend components, bug fixes, and supporting core feature delivery.",
-  },
+
  
 ];
 
   return (
     <section className="team-section container">
       <Reveal variant={fadeUp}>
-        <div className="team-header text-center">
+        <div className="team-header text-center mt-4">
           <h2>
             Meet the people{" "}
             <span className="team-highlight">behind the work.</span>
